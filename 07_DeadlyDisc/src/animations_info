@@ -1,0 +1,26 @@
+		
+this.load.spritesheet('player', 'assets/player_sheet.png', {frameWidth: 32, frameHeight: 32});
+this.load.spritesheet('enemy', 'assets/enemy_sheet.png', {frameWidth: 32, frameHeight: 32});
+
+this.anims.create({
+	key: 'player_idle',
+	frames: this.anims.generateFrameNumbers('player', {start:2, end:2}),
+	frameRate: 5,
+	repeat: -1
+});
+
+this.anims.create({
+	key: 'player_run',
+	frames: this.anims.generateFrameNumbers('player', {start:0, end:3}),
+	frameRate: 5,
+	repeat: -1
+});
+
+
+this.anims.create({
+	key: 'enemy_run',
+	frames: this.anims.generateFrameNumbers('enemy', {start:0, end:2}),
+	frameRate: 5,
+	repeat: -1
+});
+
