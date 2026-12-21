@@ -4,7 +4,7 @@ export default class Menu extends Phaser.Scene {
     }
 
     create() {
-        this.menuMusic = this.sound.add('menu');
+        this.menuMusic = this.sound.add('menu', { loop: true });
         this.menuMusic.play();
 
         this.add.text(this.scale.width / 2, 200, 'CIRCUS', {
@@ -22,8 +22,7 @@ export default class Menu extends Phaser.Scene {
             .setOrigin(0.5)
             .setInteractive()
                 .on('pointerdown', () => {
-                    this.scene.start('level');
-                    this.menuMusic.stop();
+                    this.changeScene(50);
                 });
 
         this.add.text(this.scale.width / 2, 450, 'NORMAL', {
@@ -32,8 +31,7 @@ export default class Menu extends Phaser.Scene {
             .setOrigin(0.5)
             .setInteractive()
                 .on('pointerdown', () => {
-                    this.scene.start('level');
-                    this.menuMusic.stop();
+                    this.changeScene(100);
                 });
 
         this.add.text(this.scale.width / 2, 515, 'HARD', {
@@ -42,8 +40,12 @@ export default class Menu extends Phaser.Scene {
             .setOrigin(0.5)
             .setInteractive()
                 .on('pointerdown', () => {
-                    this.scene.start('level');
-                    this.menuMusic.stop();
+                    this.changeScene(150);
                 });
+    }
+
+    changeScene(amount) {
+        this.scene.start('level', { length: amount });
+        this.menuMusic.stop();
     }
 }
