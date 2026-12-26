@@ -24,6 +24,20 @@ export default class Boot extends Phaser.Scene {
      * Se crean las animaciones del jugador...
      */
     create() {
+        this.anims.create({
+            key: 'clown_salute',
+            frames: this.anims.generateFrameNumbers('clown', { start: 2, end: 3 }),
+            frameRate: 4,
+            repeat: -1
+        });
+
+        this.anims.create({
+            key: 'lion_run',
+            frames: this.anims.generateFrameNumbers('lion', { start: 0, end: 2 }),
+            frameRate: 6,
+            repeat: -1
+        });
+
         this.scene.start('menu');
     }
 }

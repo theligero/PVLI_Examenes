@@ -1,3 +1,5 @@
+import Player from "./player.js";
+
 export default class Level extends Phaser.Scene {
     constructor() {
         super({ key: 'level'});
@@ -8,6 +10,8 @@ export default class Level extends Phaser.Scene {
     }
 
     create() {
+        this.cameras.main.setBounds(0, 0, 4000, 4000);
+
         this.num = this.length / 10;
 
         for (let i = 0; i < this.num; ++i) {
@@ -25,7 +29,24 @@ export default class Level extends Phaser.Scene {
                 .setOrigin(0.5);
         }
 
+        this.physics.world.setBounds(0, 0, 4000, 600);
+
+        this.player = new Player(this, 150, this.scale.height - 150);
+
+        const floor = this.add.zone(2000, this.scale.height - 120, 4000, 10);
+        this.physics.add.existing(floor, true);
+        this.physics.add.collider(this.player.lion, floor);
+        this.physics.add.collider(this.player.clown, floor);
+
         this.levelMusic = this.sound.add('stage', { loop: true });
         this.levelMusic.play();
-    }    
+    }
+
+    update(t, dt) {
+        this.player.preUpdate(t, dt);
+
+        const camera = this.cameras.main;
+
+        camera.scrollX = this.player.lion.x - 150;
+    }
 }
