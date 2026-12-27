@@ -1,4 +1,5 @@
 import Player from "./player.js";
+import Vase from "./vase.js";
 
 export default class Level extends Phaser.Scene {
     constructor() {
@@ -40,6 +41,8 @@ export default class Level extends Phaser.Scene {
 
         this.levelMusic = this.sound.add('stage', { loop: true });
         this.levelMusic.play();
+
+        this.vase = new Vase(this, 350, this.scale.height - 150);
     }
 
     update(t, dt) {

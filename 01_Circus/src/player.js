@@ -3,8 +3,10 @@ export default class Player {
         this.scene = scene;
         this.clownOffsetY = -48;
 
-        this.speed = 60;
+        this.speed = 100;
+        this.jumpForce = 450;
         this.isMoving = false;
+        this.isJumping = false;
 
         this.cursors = this.scene.input.keyboard.createCursorKeys();
         
@@ -59,14 +61,34 @@ export default class Player {
         const right = this.cursors.right.isDown;
         const up = this.cursors.up.isDown;
 
-        if (right) {
-            this.lion.setVelocityX(this.speed);
-        } else if (left) {
-            this.lion.setVelocityX(-this.speed / 2);
-        } else {
-            this.lion.setVelocityX(0);
-        }
+        if (!this.isJumping) {
+            if (up) {
+                this.lion.setVelocityY(-this.jumpForce);
 
-        this.setMoving(left || right);
+                this.lion.anims.stop();
+
+                this.lion.setFrame(0);
+                this.clown.setFrame(1);
+                this.isJumping = true;
+            }
+
+            if (right) {
+                this.lion.setVelocityX(this.speed);
+            } else if (left) {
+                this.lion.setVelocityX(-this.speed / 2);
+            } else {
+                this.lion.setVelocityX(0);
+            }
+
+            this.setMoving(left || right);
+        } else {
+            if (this.lion.body.velocity.y === 0) {
+                if (!this.isMoving) this.lion.setFrame(2);
+                else this.lion.anims.play('lion_run');
+
+                this.clown.setFrame(0);
+                this.isJumping = false;
+            }
+        }
     }
 }

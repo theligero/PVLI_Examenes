@@ -14,6 +14,7 @@ export default class Boot extends Phaser.Scene {
         // Spritesheets
         this.load.spritesheet('clown', 'assets/sprites/clown.png', { frameWidth: 16, frameHeight: 24 });
         this.load.spritesheet('lion', 'assets/sprites/lion.png', { frameWidth: 36, frameHeight: 16 });
+        this.load.spritesheet('vase', 'assets/sprites/fire.png', { frameWidth: 25, frameHeight: 31 });
 
         // Sonidos
         this.load.audio('menu', 'assets/sounds/menu.mp3');
@@ -35,6 +36,13 @@ export default class Boot extends Phaser.Scene {
             key: 'lion_run',
             frames: this.anims.generateFrameNumbers('lion', { start: 0, end: 2 }),
             frameRate: 6,
+            repeat: -1
+        });
+
+        this.anims.create({
+            key: 'vase_fire',
+            frames: this.anims.generateFrameNumbers('vase', { start: 0, end: 1 }),
+            frameRate: 4,
             repeat: -1
         });
 
