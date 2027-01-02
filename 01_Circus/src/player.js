@@ -3,7 +3,7 @@ export default class Player {
         this.scene = scene;
         this.clownOffsetY = -48;
 
-        this.speed = 100;
+        this.speed = 150;
         this.jumpForce = 450;
         this.isMoving = false;
         this.isJumping = false;
@@ -90,5 +90,14 @@ export default class Player {
                 this.isJumping = false;
             }
         }
+    }
+
+    die() {
+        // Las animación de correr (o de salto) del león se paran
+        this.lion.anims.stop();
+
+        // Y se pone el león y el jugador al 'frame' de "muerte"
+        this.lion.setFrame(3);
+        this.clown.setFrame(4);
     }
 }

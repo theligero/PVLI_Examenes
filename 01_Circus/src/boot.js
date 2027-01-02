@@ -19,6 +19,8 @@ export default class Boot extends Phaser.Scene {
         // Sonidos
         this.load.audio('menu', 'assets/sounds/menu.mp3');
         this.load.audio('stage', 'assets/sounds/stage.mp3');
+        this.load.audio('failure', 'assets/sounds/failure.mp3');
+        this.load.audio('final', 'assets/sounds/final.wav');
     }
 
     /**
@@ -46,6 +48,7 @@ export default class Boot extends Phaser.Scene {
             repeat: -1
         });
 
-        this.scene.start('menu');
+        this.highscore = 0;
+        this.scene.start('menu', { highscore: 0 });
     }
 }

@@ -3,6 +3,10 @@ export default class Menu extends Phaser.Scene {
         super({ key: 'menu'});
     }
 
+    init(data) {
+        this.highscore = data.highscore;
+    }
+
     create() {
         this.menuMusic = this.sound.add('menu', { loop: true });
         this.menuMusic.play();
@@ -40,12 +44,12 @@ export default class Menu extends Phaser.Scene {
             .setOrigin(0.5)
             .setInteractive()
                 .on('pointerdown', () => {
-                    this.changeScene(150);
+                    this.changeScene(200);
                 });
     }
 
     changeScene(amount) {
-        this.scene.start('level', { length: amount });
+        this.scene.start('level', { length: amount, highscore: this.highscore });
         this.menuMusic.stop();
     }
 }
